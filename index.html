@@ -1,0 +1,75 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.awt.Component;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
+public class CurrencyConverter extends JFrame implements ActionListener {
+   JTextField amountField;
+   JComboBox<String> fromCurrency;
+   JComboBox<String> toCurrency;
+   JButton convertButton;
+   JLabel resultLabel;
+   String[] currencies = new String[]{"INR", "USD", "EUR", "GBP"};
+
+   public CurrencyConverter() {
+      this.setTitle("Currency Converter");
+      this.setSize(500, 300);
+      this.setDefaultCloseOperation(3);
+      this.setLocationRelativeTo((Component)null);
+      this.setLayout(new GridLayout(5, 2, 10, 10));
+      this.add(new JLabel("Amount:"));
+      this.amountField = new JTextField();
+      this.add(this.amountField);
+      this.add(new JLabel("From Currency:"));
+      this.fromCurrency = new JComboBox(this.currencies);
+      this.add(this.fromCurrency);
+      this.add(new JLabel("To Currency:"));
+      this.toCurrency = new JComboBox(this.currencies);
+      this.add(this.toCurrency);
+      this.convertButton = new JButton("Convert");
+      this.convertButton.addActionListener(this);
+      this.add(this.convertButton);
+      this.resultLabel = new JLabel("Result: ");
+      this.add(this.resultLabel);
+      this.setVisible(true);
+   }
+
+   public void actionPerformed(ActionEvent var1) {
+      try {
+         double var2 = Double.parseDouble(this.amountField.getText());
+         String var4 = (String)this.fromCurrency.getSelectedItem();
+         String var5 = (String)this.toCurrency.getSelectedItem();
+         double var6 = (double)0.0F;
+         switch (var4) {
+            case "USD" -> var6 = var2 * 96.11;
+            case "EUR" -> var6 = var2 * (double)90.0F;
+            case "GBP" -> var6 = var2 * (double)105.0F;
+            case "INR" -> var6 = var2;
+         }
+
+         double var8 = (double)0.0F;
+         switch (var5) {
+            case "USD" -> var8 = var6 / 96.11;
+            case "EUR" -> var8 = var6 / (double)90.0F;
+            case "GBP" -> var8 = var6 / (double)105.0F;
+            case "INR" -> var8 = var6;
+         }
+
+         this.resultLabel.setText(String.format("Result: %.2f %s", var8, var5));
+      } catch (Exception var12) {
+         JOptionPane.showMessageDialog(this, "Enter a valid amount!");
+      }
+
+   }
+
+   public static void main(String[] var0) {
+      new CurrencyConverter();
+   }
+}
